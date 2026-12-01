@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="小可的个人作品集，收录研究、游戏原型和个人收藏。">
+  <title>小可的作品集</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #fbf9ff;
+      --ink: #211a31;
+      --muted: #5e546e;
+      --purple: #6139bc;
+      --line: #e5dcf5;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--ink);
+      font: 1rem/1.7 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    }
+
+    h1, h2, h3, p, blockquote { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .top { border-bottom: 1px solid var(--line); }
+    .top-inner, footer .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .top-inner { min-height: 72px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; }
+    .brand small { color: var(--muted); letter-spacing: .08em; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 33px;
+      height: 33px;
+      border-radius: 11px;
+      background: #e9dfff;
+      color: var(--purple);
+      font-size: 1.25rem;
+    }
+
+    nav { display: flex; gap: 26px; font-weight: 650; }
+    nav a:hover, footer a:hover { color: var(--purple); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.12fr 1fr;
+      align-items: center;
+      gap: 48px;
+      padding-block: 76px 72px;
+    }
+
+    .eyebrow, .category {
+      color: var(--purple);
+      font-size: .875rem;
+      font-weight: 800;
+    }
+
+    .eyebrow { letter-spacing: .14em; }
+    h1 {
+      margin-block: 12px 16px;
+      font-size: clamp(2.55rem, 5.2vw, 4.5rem);
+      line-height: 1.15;
+      letter-spacing: -.05em;
+    }
+
+    h1 span { color: #7550d5; }
+    .tagline { font-size: clamp(1.2rem, 2vw, 1.55rem); font-weight: 750; }
+    .intro { max-width: 490px; margin-top: 12px; color: var(--muted); }
+
+    .actions, .filters, .contact { display: flex; flex-wrap: wrap; gap: 10px; }
+    .actions { margin-top: 25px; }
+    .button, .filter {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid #dacbf1;
+      border-radius: 11px;
+      background: var(--white);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .primary, .filter[aria-pressed="true"] {
+      border-color: var(--purple);
+      background: var(--purple);
+      color: var(--white);
+    }
+
+    .button:hover, .filter:hover { box-shadow: 0 3px 10px #532ab024; }
+
+    /* 首页右侧插画 */
+    .art {
+      position: relative;
+      isolation: isolate;
+      height: 350px;
+      overflow: hidden;
+      border-radius: 26px;
+      background: radial-gradient(ellipse at 30% 20%, #eee3ff, #d9c8fa 85%);
+    }
+
+    .art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(#795cb359 1px, transparent 1px) 0 0 / 20px 20px;
+      mask-image: linear-gradient(135deg, #000, transparent 80%);
+    }
+
+    .orbit {
+      position: absolute;
+      inset: 15% 7%;
+      border: 1px solid #fff9;
+      border-radius: 50%;
+      transform: rotate(-26deg);
+    }
+
+    .orbit-alt { inset: 19% 2%; transform: rotate(26deg); }
+    .spark { position: absolute; top: 14%; left: 11%; color: #7647ca; font-size: 2.2rem; }
+    .spark-small { top: 11%; right: 13%; left: auto; font-size: 1.8rem; }
+
+    .art-window {
+      position: absolute;
+      top: 23%;
+      left: 20%;
+      width: 57%;
+      height: 52%;
+      overflow: hidden;
+      border: 2px solid #352251;
+      border-radius: 15px;
+      background: #f8f3ff;
+      box-shadow: 9px 13px #8463c458;
+      transform: rotate(-10deg);
+    }
+
+    .art-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding-left: 12px;
+      border-bottom: 2px solid #352251;
+      background: #ded0fa;
+    }
+
+    .art-bar i { width: 7px; height: 7px; border-radius: 50%; background: #7e59c4; }
+
+    .art-window-content {
+      display: grid;
+      place-content: center;
+      gap: 8px;
+      height: calc(100% - 30px);
+      color: #52358e;
+      text-align: center;
+      font: 800 .75rem system-ui, sans-serif;
+      letter-spacing: .16em;
+    }
+
+    .art-code {
+      color: #2b1947;
+      font: 800 clamp(2.7rem, 6vw, 4.5rem)/1 monospace;
+      letter-spacing: 0;
+    }
+
+    .art-code b { color: #8a5ada; }
+
+    .art-tile {
+      position: absolute;
+      bottom: 13%;
+      left: 15%;
+      display: grid;
+      place-items: center;
+      width: 66px;
+      height: 72px;
+      border: 2px solid #332047;
+      border-radius: 12px;
+      background: #fce9a6;
+      box-shadow: 4px 5px #332047;
+      color: #332047;
+      font-size: 2rem;
+      font-weight: 900;
+      transform: rotate(13deg);
+    }
+
+    .art-record {
+      position: absolute;
+      right: 12%;
+      bottom: 13%;
+      width: 86px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, #332447 0 7px, #554365 8px 9px);
+      box-shadow: 3px 5px #8567b1;
+    }
+
+    .art-record::after {
+      content: "";
+      position: absolute;
+      inset: 30%;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0 12%, #b88ff4 14%);
+    }
+
+    /* 项目与收藏墙 */
+    .block { padding-block: 52px 64px; }
+    .section-heading { margin-bottom: 24px; }
+    h2 {
+      margin-block: 6px 8px;
+      font-size: clamp(1.8rem, 3vw, 2.65rem);
+      line-height: 1.25;
+      letter-spacing: -.03em;
+    }
+
+    .section-heading > p:last-child, .note, .muted { color: var(--muted); }
+    .projects, .collection { display: grid; gap: 16px; }
+    .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .collection { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--white);
+      overflow-wrap: anywhere;
+    }
+
+    .card-body { display: flex; flex: 1; flex-direction: column; padding: 18px 19px 20px; }
+    .card h3, .card blockquote {
+      margin-block: 6px 8px;
+      font-size: 1.2rem;
+      font-weight: 750;
+      line-height: 1.4;
+    }
+
+    .note { white-space: pre-wrap; }
+    .detail-row { margin-top: auto; padding-top: 14px; }
+    .detail {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--purple);
+      font-weight: 750;
+      text-align: left;
+    }
+
+    .detail:hover { text-decoration: underline; }
+
+    /* 三个项目封面 */
+    .cover {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      height: 125px;
+      color: #34204d;
+      font-weight: 800;
+    }
+
+    .cover-nlp { background: #e8ddfc; }
+    .cover-nlp span {
+      padding: 4px 10px;
+      border: 1px solid #9b80ce;
+      border-radius: 25px;
+      background: #faf5ff;
+    }
+    .cover-nlp b { font-size: .8rem; }
+
+    .cover-game { background: #f7e9c5; }
+    .cover-game span {
+      display: grid;
+      place-items: center;
+      width: 39px;
+      height: 49px;
+      border: 1px solid #705840;
+      border-radius: 7px;
+      background: #fff6dc;
+      box-shadow: 2px 4px #ab8753;
+      font-size: 1.25rem;
+    }
+
+    .cover-game span:first-child { transform: rotate(-10deg); }
+    .cover-game span:nth-child(2) { transform: translateY(-5px); }
+    .cover-game span:last-child { transform: rotate(10deg); }
+
+    .cover-book { gap: 0; background: #f6dfea; }
+    .cover-book div {
+      width: 52px;
+      height: 62px;
+      padding: 12px 8px;
+      border: 1px solid #966482;
+      border-radius: 7px 4px 3px 4px;
+      background: #fff6fa;
+      box-shadow: 0 4px #b17b9c;
+      transform: skewY(8deg);
+    }
+
+    .cover-book div + div { transform: skewY(-8deg); }
+    .cover-book i { display: block; height: 2px; margin: 6px 0; background: #ce9cb8; }
+
+    .shelf { border-block: 1px solid var(--line); background: #f2ebfd; }
+    .filters { margin-bottom: 18px; }
+    .filter { padding: 4px 14px; border-radius: 30px; }
+    .favorite-icon {
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      margin-bottom: 10px;
+      border-radius: 11px;
+      background: #ede3ff;
+      color: var(--purple);
+      font-size: 1.4rem;
+    }
+
+    .about { display: grid; grid-template-columns: 1fr 2fr; gap: 26px; }
+    .contact { margin-top: 16px; }
+    footer { padding-block: 20px; border-top: 1px solid var(--line); color: var(--muted); }
+
+    dialog {
+      width: min(520px, calc(100% - 32px));
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      color: var(--ink);
+      box-shadow: 0 16px 70px #27174044;
+    }
+
+    dialog::backdrop { background: #1c123e77; }
+    dialog form { display: flex; justify-content: flex-end; }
+    dialog .muted { margin-top: 12px; }
+    .close {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: #f1e9fb;
+      color: #4e3076;
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    @media (max-width: 850px) {
+      .hero { gap: 24px; }
+      .art { height: 290px; }
+      .collection { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 32px); }
+      .top-inner { min-height: 60px; }
+      .brand small { display: none; }
+      nav { gap: 14px; }
+      .hero { grid-template-columns: 1fr; padding-block: 42px 28px; }
+      .art { height: 235px; }
+      .art-record { width: 62px; }
+      .art-tile { width: 48px; height: 54px; font-size: 1.5rem; }
+      .block { padding-block: 38px; }
+      .projects, .about { grid-template-columns: 1fr; }
+      .about { gap: 8px; }
+    }
+
+    @media (max-width: 360px) {
+      .collection { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span id="brand-name"></span>
+        <small id="brand-english"></small>
+      </a>
+      <nav aria-label="主导航">
+        <a href="#projects">作品</a>
+        <a href="#shelf">收藏</a>
+        <a href="#about">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow" id="hero-label"></p>
+        <h1 id="hero-title">你好，我是<span id="hero-name"></span>。</h1>
+        <p class="tagline" id="tagline"></p>
+        <p class="intro" id="intro"></p>
+        <div class="actions">
+          <a class="button primary" href="#projects">查看作品</a>
+          <a class="button" href="#shelf">逛逛收藏</a>
+        </div>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <div class="orbit"></div>
+        <div class="orbit orbit-alt"></div>
+        <span class="spark">✦</span>
+        <span class="spark spark-small">✧</span>
+        <div class="art-window">
+          <div class="art-bar"><i></i><i></i><i></i></div>
+          <div class="art-window-content">
+            <div class="art-code">&lt;<b>/</b>&gt;</div>
+            <span>BUILD &amp; PLAY</span>
+          </div>
+        </div>
+        <div class="art-tile">字</div>
+        <div class="art-record"></div>
+      </div>
+    </section>
+
+    <section class="wrap block" id="projects">
+      <div class="section-heading">
+        <p class="eyebrow">SELECTED WORK</p>
+        <h2>我做过的项目</h2>
+        <p>从硕士课题到游戏原型。</p>
+      </div>
+      <div class="projects" id="project-list"></div>
+    </section>
+
+    <section class="shelf block" id="shelf">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">PERSONAL SHELF</p>
+          <h2>我的收藏墙</h2>
+          <p>剧集、游戏、音乐，还有喜欢的句子。</p>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="筛选收藏"></div>
+        <div class="collection" id="favorite-list"></div>
+        <p id="empty-message" role="status" hidden>这个分类还没有添加收藏。</p>
+      </div>
+    </section>
+
+    <section class="wrap block about" id="about">
+      <div>
+        <p class="eyebrow">ABOUT ME</p>
+        <h2>关于我</h2>
+      </div>
+      <div>
+        <p id="about-text"></p>
+        <div class="contact" id="contact" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span id="footer-name"></span>
+      <a href="#top">回到顶部</a>
+    </div>
+  </footer>
+
+  <dialog id="project-dialog" aria-labelledby="dialog-title">
+    <form method="dialog">
+      <button class="close" aria-label="关闭项目详情">×</button>
+    </form>
+    <p class="eyebrow" id="dialog-category"></p>
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-description"></p>
+    <p class="muted" id="dialog-stack"></p>
+  </dialog>
+
+  <template id="cover-nlp">
+    <div class="cover cover-nlp" aria-hidden="true">
+      <span>公司</span><b>— 收购 —</b><span>标的</span>
+    </div>
+  </template>
+
+  <template id="cover-game">
+    <div class="cover cover-game" aria-hidden="true">
+      <span>文</span><span>字</span><span>牌</span>
+    </div>
+  </template>
+
+  <template id="cover-book">
+    <div class="cover cover-book" aria-hidden="true">
+      <div><i></i><i></i><i></i></div>
+      <div><i></i><i></i><i></i></div>
+    </div>
+  </template>
+
+  <script>
+    // ===== 修改网站内容，从这里开始 =====
+    const site = {
+      name: "小可",
+      englishName: "XIAOKE",
+      tagline: "做自然语言处理，也做游戏。",
+      intro: "硕士在读，研究金融文本事件抽取，预计 2027 年 6 月毕业。课题之外，我在做一款能用汉字组句的联机游戏，也在尝试把互动小说做成一本能翻页的书。",
+      about: "我目前关注 NLP 与大模型应用。研究里，我关心怎样从一段文本里抽出可用的结构。做游戏时，我更关心玩家怎么理解规则、怎么跟其他人互动。",
+
+      email: "",  // 填公开邮箱，留空时隐藏「联系我」
+      resume: "", // 例如 "./resume.pdf"，把 PDF 放在 index.html 旁边
+
+      projects: [
+        {
+          title: "金融事件抽取系统",
+          category: "硕士课题 · NLP",
+          cover: "nlp",
+          note: "用 DuEE-Fin 研究如何从金融文本里抽取结构化事件，为知识图谱提供输入。",
+          detail: "研究如何把公告中的事件类型和参与要素抽取出来，再转换成知识图谱可用的结构。以 DuEE-Fin 为数据集，探索用 Ollama 运行 Qwen，通过提示和结构化约束改善抽取输出。",
+          stack: "DuEE-Fin / Qwen / Ollama / 知识图谱",
+        },
+        {
+          title: "文字麻将",
+          category: "联机游戏 · Web 原型",
+          cover: "game",
+          note: "把摸牌和弃牌变成组句游戏，由同桌玩家投票判断吃牌时组成的句子。",
+          detail: "为 2–4 人设计的汉字牌游戏。玩家用手牌和上家的弃牌组句，经过投票后才能吃牌。Web 原型围绕房间、隐藏手牌、回合顺序和投票设计。",
+          stack: "JavaScript / Node.js / 多人回合制",
+        },
+        {
+          title: "书页式互动小说",
+          category: "互动叙事 · Unity",
+          cover: "book",
+          note: "用 Unity 和 Yarn Spinner 呈现分支对白，围绕纸书界面制作自定义翻页效果。",
+          detail: "把 Yarn 脚本中的对白和选项放到书页上。原型探索如何让脚本指令和文本溢出共用自定义翻页效果，并在主线中穿插养成选课。",
+          stack: "Unity / C# / Yarn Spinner",
+        },
+      ],
+
+      // kind 可填 tv（剧集）、game（游戏）、music（音乐）、quote（句子）
+      // 下面是占位内容。可以直接改标题和推荐语，也可以复制一条添加更多。
+      favorites: [
+        {
+          kind: "tv",
+          title: "喜欢的剧",
+          note: "在这里填剧名和推荐理由。",
+        },
+        {
+          kind: "game",
+          title: "印象最深的一款游戏",
+          note: "在这里填游戏名和一个难忘的游戏瞬间。",
+        },
+        {
+          kind: "music",
+          title: "最近单曲循环",
+          note: "在这里填歌名、歌手，或者喜欢这首歌的原因。",
+        },
+        {
+          kind: "quote",
+          title: "想抄进本子的一句话",
+          note: "在这里填句子的出处，或者写下你记住它的原因。",
+        },
+      ],
+    };
+    // ===== 网站内容修改到这里为止 =====
+
+    const categories = {
+      tv: { label: "剧集", icon: "▣" },
+      game: { label: "游戏", icon: "♧" },
+      music: { label: "音乐", icon: "♫" },
+      quote: { label: "句子", icon: "❝" },
+    };
+
+    function makeElement(tag, text = "", className = "") {
+      const element = document.createElement(tag);
+      element.textContent = text;
+      if (className) element.className = className;
+      return element;
+    }
+
+    document.title = `${site.name}的作品集`;
+    document.querySelector("#brand-name").textContent = site.name;
+    document.querySelector("#brand-english").textContent = `/ ${site.englishName}`;
+    document.querySelector("#hero-label").textContent = `${site.englishName}’S PORTFOLIO`;
+    document.querySelector("#hero-name").textContent = site.name;
+    document.querySelector("#tagline").textContent = site.tagline;
+    document.querySelector("#intro").textContent = site.intro;
+    document.querySelector("#about-text").textContent = site.about;
+    document.querySelector("#footer-name").textContent = `${site.name} / ${site.englishName}`;
+
+    const projectList = document.querySelector("#project-list");
+    const dialog = document.querySelector("#project-dialog");
+
+    for (const project of site.projects) {
+      const card = makeElement("article", "", "card");
+      const cover = document.getElementById(`cover-${project.cover}`);
+      if (cover instanceof HTMLTemplateElement) {
+        card.append(cover.content.cloneNode(true));
+      }
+
+      const body = makeElement("div", "", "card-body");
+      body.append(
+        makeElement("p", project.category, "category"),
+        makeElement("h3", project.title),
+        makeElement("p", project.note, "note"),
+      );
+
+      if (project.detail || project.stack) {
+        const detailRow = makeElement("div", "", "detail-row");
+        const button = makeElement("button", "查看项目详情", "detail");
+        button.type = "button";
+        button.setAttribute("aria-label", `查看「${project.title}」详情`);
+        button.addEventListener("click", () => {
+          document.querySelector("#dialog-category").textContent = project.category;
+          document.querySelector("#dialog-title").textContent = project.title;
+          document.querySelector("#dialog-description").textContent = project.detail || "";
+          document.querySelector("#dialog-stack").textContent = project.stack || "";
+          dialog.showModal();
+        });
+        detailRow.append(button);
+        body.append(detailRow);
+      }
+
+      card.append(body);
+      projectList.append(card);
+    }
+
+    const filterBar = document.querySelector("#filters");
+    const favoriteList = document.querySelector("#favorite-list");
+    const emptyMessage = document.querySelector("#empty-message");
+    const filterOptions = [
+      ["all", "全部"],
+      ...Object.entries(categories).map(([kind, category]) => [kind, category.label]),
+    ];
+
+    function showFavorites(kind) {
+      const favorites = site.favorites.filter(item =>
+        Object.hasOwn(categories, item.kind) &&
+        (kind === "all" || item.kind === kind)
+      );
+
+      favoriteList.replaceChildren();
+
+      for (const item of favorites) {
+        const category = categories[item.kind];
+        const card = makeElement("article", "", "card");
+        const body = makeElement("div", "", "card-body");
+        const icon = makeElement("span", category.icon, "favorite-icon");
+        icon.setAttribute("aria-hidden", "true");
+
+        body.append(
+          icon,
+          makeElement("p", category.label, "category"),
+          makeElement(item.kind === "quote" ? "blockquote" : "h3", item.title),
+          makeElement("p", item.note, "note"),
+        );
+        card.append(body);
+        favoriteList.append(card);
+      }
+
+      emptyMessage.hidden = favorites.length > 0;
+
+      for (const button of filterBar.querySelectorAll("button")) {
+        button.setAttribute("aria-pressed", String(button.dataset.kind === kind));
+      }
+    }
+
+    for (const [kind, label] of filterOptions) {
+      const button = makeElement("button", label, "filter");
+      button.type = "button";
+      button.dataset.kind = kind;
+      button.addEventListener("click", () => showFavorites(kind));
+      filterBar.append(button);
+    }
+
+    showFavorites("all");
+
+    const contact = document.querySelector("#contact");
+
+    function addContactLink(label, href) {
+      const link = makeElement("a", label, "button");
+      link.href = href;
+      contact.append(link);
+      contact.hidden = false;
+    }
+
+    if (site.email) addContactLink("联系我", `mailto:${site.email}`);
+    if (site.resume) addContactLink("查看简历", site.resume);
+  </script>
+</body>
+</html>
