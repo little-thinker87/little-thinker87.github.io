@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="小可的个人作品集，收录研究、游戏原型和个人收藏。">
-  <title>小可的个人主页</title>
+  <meta name="description" content="小可的游戏设计与开发作品集。">
+  <title>小可的游戏作品集</title>
 
   <style>
     :root {
@@ -232,7 +232,7 @@
 
     .section-heading > p:last-child, .note, .muted { color: var(--muted); }
     .projects, .collection { display: grid; gap: 16px; }
-    .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .collection { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
     .card {
@@ -266,7 +266,7 @@
 
     .detail:hover { text-decoration: underline; }
 
-    /* 三个项目封面 */
+    /* 项目封面 */
     .cover {
       display: flex;
       align-items: center;
@@ -277,14 +277,15 @@
       font-weight: 800;
     }
 
-    .cover-nlp { background: #e8ddfc; }
-    .cover-nlp span {
-      padding: 4px 10px;
-      border: 1px solid #9b80ce;
-      border-radius: 25px;
-      background: #faf5ff;
-    }
-    .cover-nlp b { font-size: .8rem; }
+    .cover-magic { background: #e8ddfc; gap: 16px; }
+    .magic-grid { display: grid; grid-template-columns: repeat(5, 20px); gap: 3px; }
+    .magic-grid i { width: 20px; height: 20px; border-radius: 4px; background: #d3c1ee; }
+    .magic-grid .wall { background: #8971b0; }
+    .magic-grid .crate { background: #8054c8; box-shadow: inset 0 0 0 2px #ad91e0; }
+    .magic-grid .ice { background: #83c7e6; }
+    .magic-grid .goal { border: 2px dashed #8054c8; background: #f8f3ff; }
+    .magic-grid .player { background: #fce9a6; border-radius: 50%; }
+    .magic-label { font-size: .8rem; letter-spacing: .08em; }
 
     .cover-game { background: #f7e9c5; }
     .cover-game span {
@@ -387,6 +388,13 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
+    #projects { padding-top: 48px; }
+    .projects { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .projects .card:first-child { grid-column: 1 / -1; }
+    .projects .card:first-child .cover { min-height: 200px; }
+    .projects .card:first-child .actions { margin-top: 12px; }
+    .projects .card:first-child .actions .button { background: #eee5ff; color: #6139bc; }
+    @media(max-width:640px){.projects{grid-template-columns:1fr;}}
   </style>
 </head>
 
@@ -398,76 +406,25 @@
         <span id="brand-name"></span>
         <small id="brand-english"></small>
       </a>
-      <nav aria-label="主导航">
-        <a href="#projects">作品</a>
-        <a href="#shelf">收藏</a>
-        <a href="#about">关于</a>
-      </nav>
+      <nav aria-label="主导航"><a href="#projects">游戏作品</a></nav>
     </div>
   </header>
 
   <main>
-    <section class="wrap hero" aria-labelledby="hero-title">
-      <div>
-        <p class="eyebrow" id="hero-label"></p>
-        <h1 id="hero-title">你好，我是<span id="hero-name"></span>。</h1>
-        <p class="tagline" id="tagline"></p>
-        <p class="intro" id="intro"></p>
-        <div class="actions">
-          <a class="button primary" href="#projects">查看作品</a>
-          <a class="button" href="#shelf">逛逛收藏</a>
-        </div>
-      </div>
-
-      <div class="art" aria-hidden="true">
-        <div class="orbit"></div>
-        <div class="orbit orbit-alt"></div>
-        <span class="spark">✦</span>
-        <span class="spark spark-small">✧</span>
-        <div class="art-window">
-          <div class="art-bar"><i></i><i></i><i></i></div>
-          <div class="art-window-content">
-            <div class="art-code">&lt;<b>/</b>&gt;</div>
-            <span>BUILD &amp; PLAY</span>
-          </div>
-        </div>
-        <div class="art-tile">字</div>
-        <div class="art-record"></div>
-      </div>
-    </section>
+    
 
     <section class="wrap block" id="projects">
       <div class="section-heading">
         <p class="eyebrow">SELECTED WORK</p>
-        <h2>我做过的项目</h2>
-        <p>从硕士课题到游戏原型。</p>
+        <h1>小可的<span>游戏作品集</span></h1>
+        <p>从玩法构思、规则设计到可交互的游戏原型。</p>
       </div>
       <div class="projects" id="project-list"></div>
     </section>
 
-    <section class="shelf block" id="shelf">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">PERSONAL SHELF</p>
-          <h2>我的收藏墙</h2>
-          <p>剧集、游戏、音乐，还有喜欢的句子。</p>
-        </div>
-        <div class="filters" id="filters" role="group" aria-label="筛选收藏"></div>
-        <div class="collection" id="favorite-list"></div>
-        <p id="empty-message" role="status" hidden>这个分类还没有添加收藏。</p>
-      </div>
-    </section>
+    
 
-    <section class="wrap block about" id="about">
-      <div>
-        <p class="eyebrow">ABOUT ME</p>
-        <h2>关于我</h2>
-      </div>
-      <div>
-        <p id="about-text"></p>
-        <div class="contact" id="contact" hidden></div>
-      </div>
-    </section>
+    
   </main>
 
   <footer>
@@ -487,11 +444,18 @@
     <p class="muted" id="dialog-stack"></p>
   </dialog>
 
-  <template id="cover-nlp">
-    <div class="cover cover-nlp" aria-hidden="true">
-      <span>公司</span><b>— 收购 —</b><span>标的</span>
+  <template id="cover-magic">
+    <div class="cover cover-magic" aria-hidden="true">
+      <div class="magic-grid">
+        <i class="wall"></i><i class="wall"></i><i class="wall"></i><i class="wall"></i><i class="wall"></i>
+        <i class="wall"></i><i class="player"></i><i class="crate"></i><i class="goal"></i><i class="wall"></i>
+        <i class="wall"></i><i></i><i class="ice"></i><i></i><i class="wall"></i>
+        <i class="wall"></i><i class="wall"></i><i class="wall"></i><i class="wall"></i><i class="wall"></i>
+      </div>
+      <span class="magic-label">MAGIC<br>SOKOBAN</span>
     </div>
   </template>
+
 
   <template id="cover-game">
     <div class="cover cover-game" aria-hidden="true">
@@ -511,21 +475,20 @@
     const site = {
       name: "小可",
       englishName: "XIAOKE",
-      tagline: "做自然语言处理，也做游戏。",
-      intro: "硕士在读，研究金融文本事件抽取，预计 2027 年 6 月毕业。课题之外，我在做一款能用汉字组句的联机游戏，也在尝试把互动小说做成一本能翻页的书。",
-      about: "我目前关注 NLP 与大模型应用。研究里，我关心怎样从一段文本里抽出可用的结构。做游戏时，我更关心玩家怎么理解规则、怎么跟其他人互动。",
-
-      email: "",  // 填公开邮箱，留空时隐藏「联系我」
-      resume: "", // 例如 "./resume.pdf"，把 PDF 放在 index.html 旁边
-
       projects: [
         {
-          title: "金融事件抽取系统",
-          category: "硕士课题 · NLP",
-          cover: "nlp",
-          note: "用 DuEE-Fin 研究如何从金融文本里抽取结构化事件，为知识图谱提供输入。",
-          detail: "研究如何把公告中的事件类型和参与要素抽取出来，再转换成知识图谱可用的结构。以 DuEE-Fin 为数据集，探索用 Ollama 运行 Qwen，通过提示和结构化约束改善抽取输出。",
-          stack: "DuEE-Fin / Qwen / Ollama / 知识图谱",
+          title: "魔法推箱子",
+          category: "独立游戏 · 2D 机制解谜 · 开发中",
+          cover: "magic",
+          note: "在经典推箱子基础上引入魔法规则，以轻重、寒冰等机制构建循序渐进的解谜挑战。",
+          detail: "灵感来自《顿悟》。规划 12 个主题章节，每章不超过 12 关。围绕不同魔法属性设计规则与关卡，从教学引导逐步过渡到综合挑战，持续调整难度与可解性。采用个人设计与 AI 辅助开发的方式制作网页原型，并探索分章节独立打包。",
+          stack: "HTML / CSS / JavaScript / 机制设计 / 关卡设计",
+          play: [
+            { label: "第1章 · 轻重之书 ↗", href: "./magic_book_1.html" },
+            { label: "第2章 · 寒冰之书 ↗", href: "./magic_book_2.html" },
+            { label: "第3章 · 守恒之书 ↗", href: "./magic_book_3.html" },
+            { label: "第4章 · 共鸣之书 ↗", href: "./magic_book_4.html" },
+          ],
         },
         {
           title: "文字麻将",
@@ -545,38 +508,6 @@
         },
       ],
 
-      // kind 可填 tv（剧集）、game（游戏）、music（音乐）、quote（句子）
-      // 下面是占位内容。可以直接改标题和推荐语，也可以复制一条添加更多。
-      favorites: [
-        {
-          kind: "tv",
-          title: "喜欢的剧",
-          note: "在这里填剧名和推荐理由。",
-        },
-        {
-          kind: "game",
-          title: "印象最深的一款游戏",
-          note: "在这里填游戏名和一个难忘的游戏瞬间。",
-        },
-        {
-          kind: "music",
-          title: "最近单曲循环",
-          note: "在这里填歌名、歌手，或者喜欢这首歌的原因。",
-        },
-        {
-          kind: "quote",
-          title: "想抄进本子的一句话",
-          note: "在这里填句子的出处，或者写下你记住它的原因。",
-        },
-      ],
-    };
-    // ===== 网站内容修改到这里为止 =====
-
-    const categories = {
-      tv: { label: "剧集", icon: "▣" },
-      game: { label: "游戏", icon: "♧" },
-      music: { label: "音乐", icon: "♫" },
-      quote: { label: "句子", icon: "❝" },
     };
 
     function makeElement(tag, text = "", className = "") {
@@ -586,14 +517,9 @@
       return element;
     }
 
-    document.title = `${site.name}的作品集`;
+    document.title = `${site.name}的游戏作品集`;
     document.querySelector("#brand-name").textContent = site.name;
     document.querySelector("#brand-english").textContent = `/ ${site.englishName}`;
-    document.querySelector("#hero-label").textContent = `${site.englishName}’S PORTFOLIO`;
-    document.querySelector("#hero-name").textContent = site.name;
-    document.querySelector("#tagline").textContent = site.tagline;
-    document.querySelector("#intro").textContent = site.intro;
-    document.querySelector("#about-text").textContent = site.about;
     document.querySelector("#footer-name").textContent = `${site.name} / ${site.englishName}`;
 
     const projectList = document.querySelector("#project-list");
@@ -629,71 +555,21 @@
         body.append(detailRow);
       }
 
+      if (Array.isArray(project.play) && project.play.length) {
+        const links = makeElement("div", "", "actions");
+        for (const chapter of project.play) {
+          const link = makeElement("a", chapter.label, "button");
+          link.href = chapter.href;
+          link.target = "_blank";
+          link.rel = "noopener";
+          links.append(link);
+        }
+        body.append(links);
+      }
       card.append(body);
       projectList.append(card);
     }
 
-    const filterBar = document.querySelector("#filters");
-    const favoriteList = document.querySelector("#favorite-list");
-    const emptyMessage = document.querySelector("#empty-message");
-    const filterOptions = [
-      ["all", "全部"],
-      ...Object.entries(categories).map(([kind, category]) => [kind, category.label]),
-    ];
-
-    function showFavorites(kind) {
-      const favorites = site.favorites.filter(item =>
-        Object.hasOwn(categories, item.kind) &&
-        (kind === "all" || item.kind === kind)
-      );
-
-      favoriteList.replaceChildren();
-
-      for (const item of favorites) {
-        const category = categories[item.kind];
-        const card = makeElement("article", "", "card");
-        const body = makeElement("div", "", "card-body");
-        const icon = makeElement("span", category.icon, "favorite-icon");
-        icon.setAttribute("aria-hidden", "true");
-
-        body.append(
-          icon,
-          makeElement("p", category.label, "category"),
-          makeElement(item.kind === "quote" ? "blockquote" : "h3", item.title),
-          makeElement("p", item.note, "note"),
-        );
-        card.append(body);
-        favoriteList.append(card);
-      }
-
-      emptyMessage.hidden = favorites.length > 0;
-
-      for (const button of filterBar.querySelectorAll("button")) {
-        button.setAttribute("aria-pressed", String(button.dataset.kind === kind));
-      }
-    }
-
-    for (const [kind, label] of filterOptions) {
-      const button = makeElement("button", label, "filter");
-      button.type = "button";
-      button.dataset.kind = kind;
-      button.addEventListener("click", () => showFavorites(kind));
-      filterBar.append(button);
-    }
-
-    showFavorites("all");
-
-    const contact = document.querySelector("#contact");
-
-    function addContactLink(label, href) {
-      const link = makeElement("a", label, "button");
-      link.href = href;
-      contact.append(link);
-      contact.hidden = false;
-    }
-
-    if (site.email) addContactLink("联系我", `mailto:${site.email}`);
-    if (site.resume) addContactLink("查看简历", site.resume);
   </script>
 </body>
 </html>
